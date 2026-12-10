@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer and use the standard product basis of $(\\mathbb C^d)^{\\otimes 3}$.",
+      "id": "ambient-space",
+      "lean_fragment": "abbrev FlipConjugate.State (d : ℕ) := Fin d × Fin d × Fin d → ℂ\n\ndef FlipConjugate.UnitVector {ι : Type*} [Fintype ι] (v : ι → ℂ) : Prop :=\n  ‖WithLp.toLp 2 v‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nz_d=\\frac12\\left(1+\\mathrm{i}\\sqrt{\\frac{d+1}{d-1}}\\right),\n\\qquad\n\\lvert\\phi_n\\rangle=\n\\frac{\\overline{z_d}\\sum_{i=0}^{d-1}\\lvert i n i\\rangle+\nz_d\\sum_{i=0}^{d-1}\\lvert i i n\\rangle}{\\sqrt{d+1}}\n\\quad (0\\le n<d).\n$$\nLet $\\mathcal H_{\\mathcal I}$ and $\\mathcal H_{\\overline{\\mathcal I}}$ be the complex spans of the vectors $\\lvert\\phi_n\\rangle$ and their coordinatewise complex conjugates, respectively.",
+      "id": "generators-and-spans",
+      "lean_fragment": "noncomputable def FlipConjugate.z (d : ℕ) : ℂ :=\n  (1 + Complex.I * (Real.sqrt (((d : ℝ) + 1) / ((d : ℝ) - 1)) : ℂ)) / 2\n\nnoncomputable def FlipConjugate.φ (d : ℕ) (n : Fin d) : FlipConjugate.State d := fun (i, j, k) =>\n  (conj (FlipConjugate.z d) * (if j = n ∧ k = i then 1 else 0) +\n    FlipConjugate.z d * (if j = i ∧ k = n then 1 else 0)) / (Real.sqrt ((d : ℝ) + 1) : ℂ)\n\nnoncomputable def FlipConjugate.φbar (d : ℕ) (n : Fin d) : FlipConjugate.State d := fun (i, j, k) =>\n  (FlipConjugate.z d * (if j = n ∧ k = i then 1 else 0) +\n    conj (FlipConjugate.z d) * (if j = i ∧ k = n then 1 else 0)) /\n    (Real.sqrt ((d : ℝ) + 1) : ℂ)\n\nnoncomputable def FlipConjugate.H_I (d : ℕ) : Submodule ℂ (FlipConjugate.State d) :=\n  Submodule.span ℂ (Set.range (FlipConjugate.φ d))\n\nnoncomputable def FlipConjugate.H_Ibar (d : ℕ) : Submodule ℂ (FlipConjugate.State d) :=\n  Submodule.span ℂ (Set.range (FlipConjugate.φbar d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a unit vector $\\psi$, define its geometric measure of entanglement by\n$$\nG(\\psi)=1-\\max_{\\|a\\|=\\|b\\|=\\|c\\|=1}\n\\bigl|\\langle a\\otimes b\\otimes c\\mid\\psi\\rangle\\bigr|^2 ,\n\\qquad a,b,c\\in\\mathbb C^d.\n$$",
+      "id": "geometric-measure",
+      "lean_fragment": "noncomputable def FlipConjugate.overlap {d : ℕ} (a b c : Fin d → ℂ) (ψ : FlipConjugate.State d) : ℂ :=\n  ∑ i, ∑ j, ∑ k, conj (a i) * conj (b j) * conj (c k) * ψ (i, j, k)\n\nnoncomputable def FlipConjugate.overlapSet {d : ℕ} (ψ : FlipConjugate.State d) : Set ℝ :=\n  {t | ∃ a b c : Fin d → ℂ,\n    FlipConjugate.UnitVector a ∧ FlipConjugate.UnitVector b ∧ FlipConjugate.UnitVector c ∧\n    t = ‖FlipConjugate.overlap a b c ψ‖ ^ 2}\n\nnoncomputable def FlipConjugate.G {d : ℕ} (ψ : FlipConjugate.State d) : ℝ :=\n  1 - sSup (FlipConjugate.overlapSet ψ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such $d$ and every unit vector $\\psi$ in either $\\mathcal H_{\\mathcal I}$ or $\\mathcal H_{\\overline{\\mathcal I}}$,\n$$\nG(\\psi)=1-\\frac{d^2}{(d^2-1)(d+1)}.\n$$",
+      "id": "universal-equality",
+      "lean_fragment": "noncomputable def FlipConjugate.sharpValue (d : ℕ) : ℝ :=\n  (d : ℝ) ^ 2 / (((d : ℝ) ^ 2 - 1) * ((d : ℝ) + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d → ∀ ψ : FlipConjugate.State d,\n    FlipConjugate.UnitVector ψ →\n    (ψ ∈ FlipConjugate.H_I d ∨ ψ ∈ FlipConjugate.H_Ibar d) →\n    FlipConjugate.G ψ = 1 - FlipConjugate.sharpValue d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5bdf6481ad29ed28a7c07ac0154056f5bdd25499",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact common geometric measure of all unit states of the two conjugate subspaces at every local dimension at least two.",
+      "credit": "Sophia Denker, Satoya Imai and Otfried Gühne propose the equality in Appendix H.2, Eq. (H4), of arXiv:2506.15609v1. The fixed TrureTuring declaration gives the full formal proof.",
+      "motivation": "Flip-conjugate symmetries produce three-party subspaces of highly entangled pure states. The geometric measure quantifies entanglement through the maximal squared overlap with a normalized product state.",
+      "statement": "Let $d\\ge 2$ be an integer and use the standard product basis of $(\\mathbb C^d)^{\\otimes 3}$. Set\n$$\nz_d=\\frac12\\left(1+\\mathrm{i}\\sqrt{\\frac{d+1}{d-1}}\\right),\n\\qquad\n\\lvert\\phi_n\\rangle=\n\\frac{\\overline{z_d}\\sum_{i=0}^{d-1}\\lvert i n i\\rangle+\nz_d\\sum_{i=0}^{d-1}\\lvert i i n\\rangle}{\\sqrt{d+1}}\n\\quad (0\\le n<d).\n$$\nLet $\\mathcal H_{\\mathcal I}$ and $\\mathcal H_{\\overline{\\mathcal I}}$ be the complex spans of the vectors $\\lvert\\phi_n\\rangle$ and their coordinatewise complex conjugates, respectively. For a unit vector $\\psi$, define its geometric measure of entanglement by\n$$\nG(\\psi)=1-\\max_{\\|a\\|=\\|b\\|=\\|c\\|=1}\n\\bigl|\\langle a\\otimes b\\otimes c\\mid\\psi\\rangle\\bigr|^2 ,\n\\qquad a,b,c\\in\\mathbb C^d.\n$$\nThe conjecture asserts that for every such $d$ and every unit vector $\\psi$ in either $\\mathcal H_{\\mathcal I}$ or $\\mathcal H_{\\overline{\\mathcal I}}$,\n$$\nG(\\psi)=1-\\frac{d^2}{(d^2-1)(d+1)}.\n$$",
+      "title": "Denker–Imai–Gühne conjecture on the geometric measure of entanglement in flip-conjugate symmetric subspaces"
+    },
+    "zh": {
+      "contribution": "该目标刻画任意至少为二的局部维数下，两个共轭子空间中每个单位态共有的纠缠几何度量精确值。",
+      "credit": "Sophia Denker、Satoya Imai 和 Otfried Gühne 在 arXiv:2506.15609v1 附录 H.2 的式 (H4) 提出猜想。固定的 TrureTuring 声明给出完整的形式化证明。",
+      "motivation": "翻转共轭对称性给出三体纯态的高纠缠子空间。纠缠几何度量用与归一化乘积态的最大重叠模平方来刻画纠缠。",
+      "statement": "设 $d\\ge 2$ 为整数，在 $(\\mathbb C^d)^{\\otimes 3}$ 中采用标准乘积基。令\n$$\nz_d=\\frac12\\left(1+\\mathrm{i}\\sqrt{\\frac{d+1}{d-1}}\\right),\n\\qquad\n\\lvert\\phi_n\\rangle=\n\\frac{\\overline{z_d}\\sum_{i=0}^{d-1}\\lvert i n i\\rangle+\nz_d\\sum_{i=0}^{d-1}\\lvert i i n\\rangle}{\\sqrt{d+1}}\n\\quad (0\\le n<d).\n$$\n令 $\\mathcal H_{\\mathcal I}$ 为这些向量 $\\lvert\\phi_n\\rangle$ 的复线性张成，$\\mathcal H_{\\overline{\\mathcal I}}$ 为其逐坐标复共轭向量的复线性张成。单位向量 $\\psi$ 的纠缠几何度量定义为\n$$\nG(\\psi)=1-\\max_{\\|a\\|=\\|b\\|=\\|c\\|=1}\n\\bigl|\\langle a\\otimes b\\otimes c\\mid\\psi\\rangle\\bigr|^2 ,\n\\qquad a,b,c\\in\\mathbb C^d.\n$$\n猜想断言，对每个这样的 $d$，以及属于 $\\mathcal H_{\\mathcal I}$ 或 $\\mathcal H_{\\overline{\\mathcal I}}$ 的每个单位向量 $\\psi$，均有\n$$\nG(\\psi)=1-\\frac{d^2}{(d^2-1)(d+1)}.\n$$",
+      "title": "Denker–Imai–Gühne 关于翻转共轭对称子空间的纠缠几何度量猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-025620-8193-DenkerImaiGuhneFlipConjugateGeometricMeasure",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included and gives 5/9. The denominators are nonzero throughout the allowed domain. Both indicator terms contribute at the common diagonal coordinate.",
+    "correspondence": {
+      "conclusion": "For every allowed state, G equals one minus d squared divided by the product of d squared minus one and d plus one.",
+      "correspondence": "Finite product-basis coordinates give the generator indicators and product bra. The supremum equals the maximum because the continuous squared overlap is taken over a nonempty compact product of unit spheres.",
+      "definitions": "The generating families in Eqs. (17)–(18) and (H1) span the two subspaces. The three-body geometric measure applies the multipartite extension of §II, Eq. (3).",
+      "hypotheses": "Require integer d ≥ 2 and a Euclidean unit state in either specified complex span. The three product factors each have Euclidean norm one.",
+      "reviewer": "site-review-KoYUEhA-IGu97A_Iv9-yo8DX-9fat_rfKvjWkyUYxtw",
+      "scope": "The audit covers the full Eq. (H4) conjecture and both spans. Appendix G Remark 3 and the coefficient question of Appendix I.1 have their own source coordinates.",
+      "source_statement": "Appendix H.2, p. 21, Eq. (H4) conjectures the exact geometric measure for every pure state in either flip-conjugate symmetric subspace."
+    },
+    "dependencies": "The frozen target imports Mathlib for its finite coordinates, scalar operations, norms, spans and real supremum. The proof candidate uses the separately pinned TrureTuring result.",
+    "domains": "The local factor is a complex Euclidean space of dimension d, the complex state space has three labelled factors, and the measure and its conjectured value are real.",
+    "nonvacuity": "The first computational basis vector supplies a unit factor for the overlap test. The two spans have generators with a nonzero diagonal coordinate that can be normalized.",
+    "preparer": "site-publication-5bdf6481ad29ed28a7c07ac0154056f5bdd25499",
+    "reviewer": "site-review-KoYUEhA-IGu97A_Iv9-yo8DX-9fat_rfKvjWkyUYxtw",
+    "source_sha256": "324075e31048a94cd292741602f3c8f8e75bb8b272d0224b3b10c6eee36270a5",
+    "target_digest": "376fd6af0b770df35e758b959dd13ab71307a9209e3634ae630654546d96eb0e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sophia Denker",
+      "Satoya Imai",
+      "Otfried Gühne"
+    ],
+    "locator": "arXiv:2506.15609v1, Appendix H.2, p. 21, Conjecture, Eq. (H4). The two subspaces are defined in §VI, p. 5, Eqs. (17)–(18), and in Appendix H, p. 20, Eq. (H1) and the following sentence.",
+    "path": "README.md",
+    "prior_credit": "Denker, Imai and Gühne state the conjecture in Eq. (H4). Observation 6 reports finite-dimensional numerical results through d = 12 and an analytical lower bound for general d. The fixed TrureTuring declaration proves the conjectured equality for all d ≥ 2 in both subspaces.",
+    "revision": "5bdf6481ad29ed28a7c07ac0154056f5bdd25499",
+    "sha256": "324075e31048a94cd292741602f3c8f8e75bb8b272d0224b3b10c6eee36270a5"
+  },
+  "source_digest": "324075e31048a94cd292741602f3c8f8e75bb8b272d0224b3b10c6eee36270a5",
+  "sources": {
+    "README.md": {
+      "sha256": "324075e31048a94cd292741602f3c8f8e75bb8b272d0224b3b10c6eee36270a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexConjugate\n\nabbrev FlipConjugate.State (d : ℕ) := Fin d × Fin d × Fin d → ℂ\n\ndef FlipConjugate.UnitVector {ι : Type*} [Fintype ι] (v : ι → ℂ) : Prop :=\n  ‖WithLp.toLp 2 v‖ = 1\n\nnoncomputable def FlipConjugate.z (d : ℕ) : ℂ :=\n  (1 + Complex.I * (Real.sqrt (((d : ℝ) + 1) / ((d : ℝ) - 1)) : ℂ)) / 2\n\nnoncomputable def FlipConjugate.φ (d : ℕ) (n : Fin d) : FlipConjugate.State d := fun (i, j, k) =>\n  (conj (FlipConjugate.z d) * (if j = n ∧ k = i then 1 else 0) +\n    FlipConjugate.z d * (if j = i ∧ k = n then 1 else 0)) / (Real.sqrt ((d : ℝ) + 1) : ℂ)\n\nnoncomputable def FlipConjugate.φbar (d : ℕ) (n : Fin d) : FlipConjugate.State d := fun (i, j, k) =>\n  (FlipConjugate.z d * (if j = n ∧ k = i then 1 else 0) +\n    conj (FlipConjugate.z d) * (if j = i ∧ k = n then 1 else 0)) /\n    (Real.sqrt ((d : ℝ) + 1) : ℂ)\n\nnoncomputable def FlipConjugate.H_I (d : ℕ) : Submodule ℂ (FlipConjugate.State d) :=\n  Submodule.span ℂ (Set.range (FlipConjugate.φ d))\n\nnoncomputable def FlipConjugate.H_Ibar (d : ℕ) : Submodule ℂ (FlipConjugate.State d) :=\n  Submodule.span ℂ (Set.range (FlipConjugate.φbar d))\n\nnoncomputable def FlipConjugate.overlap {d : ℕ} (a b c : Fin d → ℂ) (ψ : FlipConjugate.State d) : ℂ :=\n  ∑ i, ∑ j, ∑ k, conj (a i) * conj (b j) * conj (c k) * ψ (i, j, k)\n\nnoncomputable def FlipConjugate.overlapSet {d : ℕ} (ψ : FlipConjugate.State d) : Set ℝ :=\n  {t | ∃ a b c : Fin d → ℂ,\n    FlipConjugate.UnitVector a ∧ FlipConjugate.UnitVector b ∧ FlipConjugate.UnitVector c ∧\n    t = ‖FlipConjugate.overlap a b c ψ‖ ^ 2}\n\nnoncomputable def FlipConjugate.G {d : ℕ} (ψ : FlipConjugate.State d) : ℝ :=\n  1 - sSup (FlipConjugate.overlapSet ψ)\n\nnoncomputable def FlipConjugate.sharpValue (d : ℕ) : ℝ :=\n  (d : ℝ) ^ 2 / (((d : ℝ) ^ 2 - 1) * ((d : ℝ) + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d → ∀ ψ : FlipConjugate.State d,\n    FlipConjugate.UnitVector ψ →\n    (ψ ∈ FlipConjugate.H_I d ∨ ψ ∈ FlipConjugate.H_Ibar d) →\n    FlipConjugate.G ψ = 1 - FlipConjugate.sharpValue d\n",
+    "state": "preparing",
+    "target_digest": "376fd6af0b770df35e758b959dd13ab71307a9209e3634ae630654546d96eb0e"
+  },
+  "target_id": "proposition"
+}

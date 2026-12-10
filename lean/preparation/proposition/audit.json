@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The qubit case d = 2 has eight tensor coordinates and is included. The dimension guard keeps d − 1 positive in the coefficient formula.",
+      "clause": "ambient-space",
+      "conclusion": "The finite coordinate representation preserves every component of each tensor state and the Euclidean unit-state condition used in Eq. (H4).",
+      "definitions": "Triple labels in the standard product basis identify the complex tensor space with complex functions on Fin d × Fin d × Fin d. The ℓ² norm is its Euclidean norm.",
+      "dependencies": "Mathlib supplies finite indices, complex scalars and the Euclidean norm through WithLp.toLp 2. The coordinate correspondence uses the manuscript standard product basis.",
+      "hypotheses": "The source dimension is an integer at least two. The Lean quantifier and guard in wishpool_target_prop admit exactly those integers.",
+      "nonvacuity": "The vector with coordinate one at the zero triple and zero elsewhere is a unit vector of the ambient space. The generators below give vectors in the two specified spans.",
+      "quantifiers": "The proposition universally binds the local dimension d and the vector ψ in the corresponding three-factor state space.",
+      "scope_and_credit": "Denker, Imai and Gühne specify the equal local dimensions in §VI, and Appendix H.2 uses that dimension in Eq. (H4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = n the two terms share the |nnn⟩ coordinate and their coefficients add. The two family definitions also apply at the lower endpoint d = 2.",
+      "clause": "generators-and-spans",
+      "conclusion": "Conjugation swaps z_d and its conjugate, yielding φbar. Taking the complex spans of the ranges gives exactly the two subspaces from the source.",
+      "definitions": "The indicator for j = n and k = i places conjugate(z_d) on |ini⟩. The indicator for j = i and k = n places z_d on |iin⟩. Both contributions are divided by √(d+1).",
+      "dependencies": "Mathlib supplies conjugation, the real square root and complex submodule span. Conjugation fixes the two real indicators and the real normalization factor.",
+      "hypotheses": "The dimension guard provides d − 1 > 0. The conjugation is coordinatewise in the declared basis, with real indicators and a real positive normalization factor.",
+      "nonvacuity": "The |nnn⟩ coordinate of either generator is 1/√(d+1) because z_d plus its conjugate is one. Each span therefore contains a nonzero vector that can be normalized.",
+      "quantifiers": "Each of the d generator indices is represented by Fin d. Both summation indices in the ket formula run over the same complete local basis.",
+      "scope_and_credit": "Equations (17)–(18) in §VI and Eq. (H1) with the following sentence in Appendix H define these generating families and their spans.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the unit spheres are still compact and nonempty. Their zero vectors are excluded by their Euclidean norm conditions.",
+      "clause": "geometric-measure",
+      "conclusion": "The squared modulus is continuous on the nonempty compact product of the three finite-dimensional unit spheres. Its attained maximum equals the Lean supremum, which G subtracts from one.",
+      "definitions": "The triple sum pairs ψ with the product bra by conjugating each local factor coordinate. The overlap set stores the squared modulus of each such pairing.",
+      "dependencies": "The maximum correspondence uses continuity of the finite coordinate overlap and compactness of the finite-dimensional unit spheres. Mathlib supplies the sums, norm and sSup.",
+      "hypotheses": "Each optimizing local factor has Euclidean norm one. The manuscript separately requires ψ to be a unit state, as witnessed by UnitVector ψ in the target.",
+      "nonvacuity": "Taking three copies of the first basis vector gives an overlap value in every allowed dimension. Compactness bounds the resulting set of squared overlap values.",
+      "quantifiers": "With ψ fixed, the overlap set varies a, b and c independently over the three Euclidean unit spheres in the local space.",
+      "scope_and_credit": "Section II, Eq. (3), defines the pure-state measure and extends it to multiple parties. Section III uses the three-party overlap explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each denominator factor is positive at every allowed d. At d = 2 the formula gives 5/9, agreeing with the qubit value following Observation 6.",
+      "clause": "universal-equality",
+      "conclusion": "The positive target is G(ψ) = 1 − d²/((d²−1)(d+1)), exactly the equality in Eq. (H4). It includes both real denominator factors and the subtraction from one.",
+      "definitions": "The target uses the geometric measure defined from the product overlap and the real quotient sharpValue with numerator d squared and denominator (d²−1)(d+1).",
+      "dependencies": "The frozen proposition uses the local Mathlib-based definitions of G, sharpValue and the spans. The prepared proof invokes the fixed TrureTuring result with those same definitions.",
+      "hypotheses": "The state must be a Euclidean unit vector in either complex span. The only restriction on the local dimension is its lower bound of two.",
+      "nonvacuity": "Each subspace has nonzero spanning vectors in every permitted dimension and hence admits unit vectors to which the conclusion applies.",
+      "quantifiers": "For every d ≥ 2 the proposition tests every ψ and concludes equality when ψ is unit and belongs to either of the stated spans. Inclusive disjunction covers each span.",
+      "scope_and_credit": "The three paper authors state Eq. (H4) as a conjecture. Observation 6 supplies finite-dimensional results and a general lower bound. The pinned TrureTuring theorem supplies the full formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84103630aabad33f2543869160cac6bf9051ad055b6945e5d9a3be6089efeb4e",
+  "repository": "lean4human/L4H-20261210-025620-8193-DenkerImaiGuhneFlipConjugateGeometricMeasure",
+  "reviewer_operation": "site-review-KoYUEhA-IGu97A_Iv9-yo8DX-9fat_rfKvjWkyUYxtw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the local dimension, the generating families and their complex spans, normalized pure states, the three independently normalized product factors, and the exact equality of Eq. (H4) for every unit state in either subspace. The paired Lean fragments account for the ambient coordinate model, generators, geometric measure and full quantified equation. The attained product maximum equals the Lean supremum. Observation 6 supplies the source background for the unbounded-dimension conjecture.",
+  "source_digest": "324075e31048a94cd292741602f3c8f8e75bb8b272d0224b3b10c6eee36270a5",
+  "target_id": "proposition"
+}

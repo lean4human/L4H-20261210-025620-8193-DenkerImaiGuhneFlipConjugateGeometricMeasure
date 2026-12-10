@@ -24,6 +24,30 @@
           "value": "该猜想给出任意局部维数下，这两个三体子空间内所有纯态共有的纠缠几何度量精确值。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included and gives 5/9. The denominators are nonzero throughout the allowed domain. Both indicator terms contribute at the common diagonal coordinate.",
+        "correspondence": {
+          "conclusion": "For every allowed state, G equals one minus d squared divided by the product of d squared minus one and d plus one.",
+          "correspondence": "Finite product-basis coordinates give the generator indicators and product bra. The supremum equals the maximum because the continuous squared overlap is taken over a nonempty compact product of unit spheres.",
+          "definitions": "The generating families in Eqs. (17)–(18) and (H1) span the two subspaces. The three-body geometric measure applies the multipartite extension of §II, Eq. (3).",
+          "hypotheses": "Require integer d ≥ 2 and a Euclidean unit state in either specified complex span. The three product factors each have Euclidean norm one.",
+          "reviewer": "site-review-KoYUEhA-IGu97A_Iv9-yo8DX-9fat_rfKvjWkyUYxtw",
+          "scope": "The audit covers the full Eq. (H4) conjecture and both spans. Appendix G Remark 3 and the coefficient question of Appendix I.1 have their own source coordinates.",
+          "source_statement": "Appendix H.2, p. 21, Eq. (H4) conjectures the exact geometric measure for every pure state in either flip-conjugate symmetric subspace."
+        },
+        "dependencies": "The frozen target imports Mathlib for its finite coordinates, scalar operations, norms, spans and real supremum. The proof candidate uses the separately pinned TrureTuring result.",
+        "domains": "The local factor is a complex Euclidean space of dimension d, the complex state space has three labelled factors, and the measure and its conjectured value are real.",
+        "evidence": {
+          "audit_sha256": "8e3fa53c526db4a54feed7bdc5df22d7e22e83be8f5c0f97916d5d7cbd5bed19",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84103630aabad33f2543869160cac6bf9051ad055b6945e5d9a3be6089efeb4e"
+        },
+        "nonvacuity": "The first computational basis vector supplies a unit factor for the overlap test. The two spans have generators with a nonzero diagonal coordinate that can be normalized.",
+        "preparer": "site-publication-5bdf6481ad29ed28a7c07ac0154056f5bdd25499",
+        "reviewer": "site-review-KoYUEhA-IGu97A_Iv9-yo8DX-9fat_rfKvjWkyUYxtw",
+        "source_sha256": "324075e31048a94cd292741602f3c8f8e75bb8b272d0224b3b10c6eee36270a5",
+        "target_digest": "376fd6af0b770df35e758b959dd13ab71307a9209e3634ae630654546d96eb0e"
+      },
       "source": {
         "authors": [
           "Sophia Denker",
@@ -36,7 +60,7 @@
         "revision": "5bdf6481ad29ed28a7c07ac0154056f5bdd25499",
         "sha256": "324075e31048a94cd292741602f3c8f8e75bb8b272d0224b3b10c6eee36270a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "376fd6af0b770df35e758b959dd13ab71307a9209e3634ae630654546d96eb0e"
     }
   }
